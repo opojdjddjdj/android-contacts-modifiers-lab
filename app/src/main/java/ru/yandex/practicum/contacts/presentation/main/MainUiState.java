@@ -8,16 +8,48 @@ import ru.yandex.practicum.contacts.model.ContactType;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class MainUiState {
+class MainUiState {
 
-    public boolean searchVisibility = false;
-    public boolean resetSearchButtonVisibility = false;
+    private boolean searchVisibility = false;
+    private boolean resetSearchButtonVisibility = false;
 
-    public Actions actions = new Actions();
-    public MenuBadges menuBadges = new MenuBadges();
+    private Actions actions = new Actions();
+    private MenuBadges menuBadges = new MenuBadges();
+
+    public boolean isSearchVisibility() {
+        return searchVisibility;
+    }
+
+    public void setSearchVisibility(boolean searchVisibility) {
+        this.searchVisibility = searchVisibility;
+    }
+
+    public boolean isResetSearchButtonVisibility() {
+        return resetSearchButtonVisibility;
+    }
+
+    public void setResetSearchButtonVisibility(boolean resetSearchButtonVisibility) {
+        this.resetSearchButtonVisibility = resetSearchButtonVisibility;
+    }
+
+    public Actions getActions() {
+        return actions;
+    }
+
+    public void setActions(Actions actions) {
+        this.actions = actions;
+    }
+
+    public MenuBadges getMenuBadges() {
+        return menuBadges;
+    }
+
+    public void setMenuBadges(MenuBadges menuBadges) {
+        this.menuBadges = menuBadges;
+    }
 
     @NonNull
-    public MainUiState copy() {
+    MainUiState copy() {
         final MainUiState copy = new MainUiState();
         copy.searchVisibility = searchVisibility;
         copy.resetSearchButtonVisibility = resetSearchButtonVisibility;
@@ -26,14 +58,38 @@ public class MainUiState {
         return copy;
     }
 
-    public static class Actions {
+    static class Actions {
 
-        public Action<Boolean> finishActivity = new Action<>(false);
-        public Action<String> showSortTypeDialog = new Action<>(null);
-        public Action<Set<ContactType>> showFilterContactTypeDialog = new Action<>(Collections.emptySet());
+        private Action<Boolean> finishActivity = new Action<>(false);
+        private Action<String> showSortTypeDialog = new Action<>(null);
+        private Action<Set<ContactType>> showFilterContactTypeDialog = new Action<>(Collections.emptySet());
+
+        public Action<Boolean> getFinishActivity() {
+            return finishActivity;
+        }
+
+        public void setFinishActivity(Action<Boolean> finishActivity) {
+            this.finishActivity = finishActivity;
+        }
+
+        public Action<String> getShowSortTypeDialog() {
+            return showSortTypeDialog;
+        }
+
+        public void setShowSortTypeDialog(Action<String> showSortTypeDialog) {
+            this.showSortTypeDialog = showSortTypeDialog;
+        }
+
+        public Action<Set<ContactType>> getShowFilterContactTypeDialog() {
+            return showFilterContactTypeDialog;
+        }
+
+        public void setShowFilterContactTypeDialog(Action<Set<ContactType>> showFilterContactTypeDialog) {
+            this.showFilterContactTypeDialog = showFilterContactTypeDialog;
+        }
 
         @NonNull
-        public Actions copy() {
+        Actions copy() {
             final Actions copy = new Actions();
             copy.finishActivity = new Action<>(finishActivity.data);
             copy.showSortTypeDialog = new Action<>(showSortTypeDialog.data);
@@ -41,33 +97,69 @@ public class MainUiState {
             return copy;
         }
 
-        public void clear() {
+        void clear() {
             finishActivity.data = false;
             showSortTypeDialog.data = null;
             showFilterContactTypeDialog.data = Collections.emptySet();
         }
     }
 
-    public static class Action<T> {
+    static class Action<T> {
 
         @Nullable
-        public T data;
+        private T data;
 
-        public Action(@Nullable T value) {
+        Action(@Nullable T value) {
             this.data = value;
+        }
+
+        @Nullable
+        public T getData() {
+            return data;
+        }
+
+        public void setData(@Nullable T data) {
+            this.data = data;
         }
     }
 
-    public static class MenuBadges {
+    static class MenuBadges {
 
         @Nullable
-        public MenuBadge sort = null;
+        private MenuBadge sort = null;
         @Nullable
-        public MenuBadge filter = null;
+        private MenuBadge filter = null;
         @Nullable
-        public MenuBadge search = null;
+        private MenuBadge search = null;
 
-        public MenuBadges copy() {
+        @Nullable
+        public MenuBadge getSort() {
+            return sort;
+        }
+
+        public void setSort(@Nullable MenuBadge sort) {
+            this.sort = sort;
+        }
+
+        @Nullable
+        public MenuBadge getFilter() {
+            return filter;
+        }
+
+        public void setFilter(@Nullable MenuBadge filter) {
+            this.filter = filter;
+        }
+
+        @Nullable
+        public MenuBadge getSearch() {
+            return search;
+        }
+
+        public void setSearch(@Nullable MenuBadge search) {
+            this.search = search;
+        }
+
+        MenuBadges copy() {
             final MenuBadges copy = new MenuBadges();
             copy.sort = sort == null ? null : new MenuBadge(sort.value);
             copy.filter = filter == null ? null : new MenuBadge(filter.value);
@@ -76,11 +168,19 @@ public class MainUiState {
         }
     }
 
-    public static class MenuBadge {
+    static class MenuBadge {
 
-        public int value;
+        private int value;
 
-        public MenuBadge(int value) {
+        MenuBadge(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+
+        public void setValue(int value) {
             this.value = value;
         }
     }
